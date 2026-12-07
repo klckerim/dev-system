@@ -1,0 +1,19 @@
+{
+  "name": "kerim-dev",
+  "description": "Kerim's personal stack packs for Claude Code",
+  "owner": {
+    "name": "Kerim"
+  },
+  "plugins": [
+    {
+      "name": "dotnet-pack",
+      "source": "./dotnet-pack",
+      "description": ".NET / ASP.NET Core / EF Core conventions, EF migration workflow, CSharpier formatting, Microsoft Learn MCP"
+    },
+    {
+      "name": "web-pack",
+      "source": "./web-pack",
+      "description": "TypeScript / React conventions, Prettier formatting, browser checks with Playwright CLI"
+    }
+  ]
+}

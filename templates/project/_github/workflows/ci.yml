@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up .NET
+        if: hashFiles('*.sln', '*.slnx', 'global.json') != ''
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Set up Node
+        if: hashFiles('package.json', '*/package.json') != ''
+        uses: actions/setup-node@v7
+        with:
+          node-version: "lts/*"
+
+      # Same check Claude Code and /pr run locally — one source of truth.
+      - name: Verify (build, lint, tests)
+        run: bash scripts/verify.sh full

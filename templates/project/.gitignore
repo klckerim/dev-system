@@ -1,0 +1,14 @@
+# OS / editor
+.DS_Store
+.idea/
+*.swp
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Claude Code (personal, per machine)
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
